@@ -40,3 +40,9 @@ $$B(a,b)=c^q/\big(\operatorname{rad}(a)\operatorname{rad}(b)\operatorname{rad}(c
 ## 复现
 
 在任意目录运行 `python check.py` 做精确枚举。在被审提交的干净 Git 检出中运行 `python <报告目录>/check.py --repo . --output ledger-new.tsv`，与随附台账逐字节比较。扫描器按当前 Markdown 与 YAML 的固定排版读取，解析断言不通过需先审查格式变化。
+
+## 增补 · 逐稿复核队列
+
+- [abstracts.tsv](abstracts.tsv) 将 748 篇稿件各自绑定到 Git 中的 PDF blob、`CONTENTS.md` 行和审查问题。对标题下的摘要按 16 组公开词形规则筛查，725 行至少命中一类，每行按规则顺序列出至多三个复核问题。剩余 23 行按原摘要另拟具体检验。以“有效性”100 条、“一致性”150 条、“最优性”52 条为例，这些是词形命中数，存在语境误配、否定式与漏检，不能用来统计已成立的定理。
+- [families.tsv](families.tsv) 为 379 个结果族列标题、稿数、范围页提示行、Comparator 模块和配置声明名。146 个族的 `lean/docs/NNN.md` 有待回看的限定词行。配置按族合并，空列不表示定理为假。下一步优先核对含有效界和一致性要求、同时有范围限定的条目，逐一记录原始量词与 Lean 类型之间的差异。
+- 在审计基线的干净仓库根运行 `python <报告目录>/triage.py . <输出目录>` 可从 Git 树、工作区索引文件和本次台账重建两表。目录行号和人工补题只适配此版。摘要级工作是审查导航，无法替代逐篇的完整证明审阅。
